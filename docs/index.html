@@ -2,7 +2,39 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>Jacaranda trees map Los Angeles | Find the purple trees | Mapa de arboles morados</title>
+    <meta name="description" content="Find jacaranda trees near you with this interactive map of about 57,000 of them across Los Angeles County.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="canonical" href="https://jacarandamap.com/">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link rel="manifest" href="images/site.webmanifest">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:title" content="Map: Find LA's jacaranda trees">
+    <meta property="og:description" content="About 57,000 of the purple trees line streets across Los Angeles County. Any near you?">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jacarandamap.com/">
+    <meta property="og:image" content="https://jacarandamap.com/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Map of Los Angeles with jacaranda trees marked in purple">
+    <meta property="og:site_name" content="Jacaranda map">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://api.mapbox.com" crossorigin>
+    <link rel="preload" href="data/basemap.json" as="fetch" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/v3.37.1/mapbox-gl.css">
+    <link rel="stylesheet" href="style.css">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-2HVSE814RY"></script>
@@ -13,71 +45,79 @@
 
         gtag('config', 'G-2HVSE814RY');
     </script>
-
-    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
-    <link rel="manifest" href="images/site.webmanifest">
-
-    <meta name="description" content="Explore the beautiful Jacaranda trees in full bloom across Los Angeles with this interactive map.">
-    <title>Jacaranda trees map Los Angeles | Find the purple trees | Mapa de arboles morados</title>
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:title" content="Map: Jacaranda trees in LA">
-    <meta property="og:description" content="Explore the beautiful Jacaranda trees in full bloom across Los Angeles with this interactive map.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.jacarandamap.com">
-    <meta property="og:image" content="https://www.jacarandamap.com/images/og-image.jpg">
-    <meta property="og:site_name" content="Jacaranda Trees in LA">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Map: Jacaranda trees in LA">
-    <meta name="twitter:description" content="Explore the beautiful Jacaranda trees in full bloom across Los Angeles with this interactive map.">
-    <meta name="twitter:url" content="https://www.jacarandamap.com">
-    <meta name="twitter:image" content="https://www.jacarandamap.com/images/twitter-image.jpg">
-
-    <!-- Stylesheets and Fonts -->
-    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
-    <link href='https://api.mapbox.com/mapbox-gl-js/v2.3.1/mapbox-gl.css' rel='stylesheet' />
-    <link href='style.css' rel='stylesheet' />
-    <link href='https://api.mapbox.com/mapbox-gl-js/v2.3.1/mapbox-gl.css' rel='stylesheet' />
-    <link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.0/mapbox-gl-geocoder.css" type="text/css">
-    <link href='style.css' rel='stylesheet' />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto+Slab:wght@100..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="header">
-        <h1 class="headline">Jacarandas are <span class="animate">blooming</span>. Find them.</h1>
-        <p class="intro">Tens of thousands of the ephemeral purple trees decorate LA streets each Spring. Any near you?</p>
-        <div class="controls-container">
-            <div id="geocoder" class="geocoder-container"></div>
-            <select id="location-selector" class="location-selector">
-                <option value="">Or, zoom to a place</option>
-            </select>
-        </div>
-    </div>
-    
-    <div id="legend" class="legend">
-        <div class="legend-item">
-            <span class="legend-dot"></span>
-            <span>= one tree</span>
-        </div>
-    </div>
-    
-    <div id="map"></div>
+    <div class="ui">
+        <header class="top" id="top">
+            <div class="title-row">
+                <h1 id="headline">Find LA’s jacarandas</h1>
+                <button type="button" class="icon-button" id="about-open" aria-label="About this map">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg>
+                </button>
+            </div>
+            <div class="search" role="search">
+                <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+                <input id="search" type="text" role="combobox" aria-label="Search for an address or neighborhood"
+                    aria-expanded="false" aria-controls="results" aria-autocomplete="list"
+                    placeholder="Address or neighborhood" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search">
+                <button type="button" class="icon-button" id="search-clear" aria-label="Clear search" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+                </button>
+                <ul id="results" role="listbox" aria-label="Search results" hidden></ul>
+            </div>
+        </header>
 
-    <div class="footer">
-        © 2025 <a href="https://mattstiles.me">Matt Stiles</a><i class="fa-solid fa-tree-city"></i>Support the <a href="https://www.buymeacoffee.com/mattstiles">project</a>.<i class="fa-solid fa-tree-city"></i>About <a href="https://github.com/stiles/la-trees/blob/main/README.md">the data</a>.
+        <section class="sheet" id="sheet" aria-label="Map details">
+            <div class="sheet-head" id="sheet-head">
+                <button type="button" class="handle" id="handle" aria-label="Show list of places" aria-expanded="false" aria-controls="sheet-body"></button>
+                <div class="sheet-title">
+                    <div>
+                        <h2 id="sheet-heading" tabindex="-1">57,000 jacarandas</h2>
+                        <p id="sheet-sub">Peak bloom: May and June</p>
+                    </div>
+                    <button type="button" class="browse" id="browse">Browse places</button>
+                    <button type="button" class="icon-button" id="sheet-close" aria-label="Back to all places" hidden>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="sheet-body" id="sheet-body"></div>
+        </section>
     </div>
 
-    <script src='https://api.mapbox.com/mapbox-gl-js/v2.3.1/mapbox-gl.js'></script>
-    <script src="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.0/mapbox-gl-geocoder.min.js"></script>
+    <main id="map" aria-label="Map of jacaranda trees in Los Angeles County"></main>
+
+    <button type="button" class="locate" id="locate">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle class="dot" cx="12" cy="12" r="2"/><path d="M12 2.5V6M12 18v3.5M2.5 12H6M18 12h3.5"/></svg>
+        <span>Near me</span>
+    </button>
+
+    <div class="visually-hidden" id="status" role="status"></div>
+
+    <dialog id="about" aria-labelledby="about-title" closedby="any">
+        <div class="about-head">
+            <h1 id="about-title">About this map</h1>
+            <form method="dialog">
+                <button class="icon-button" aria-label="Close">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+                </button>
+            </form>
+        </div>
+        <p>Each purple mark is one jacaranda, taken from public tree inventories. The records were gathered through open-data sites and public records requests.</p>
+        <h2>What’s missing</h2>
+        <p><strong>Many cities aren’t included.</strong> LA County has 88 cities, and many of their inventories aren’t in this data. An empty area or a low count may mean missing records, not a lack of jacarandas.</p>
+        <p><strong>The list is dated.</strong> This version was put together in June 2025 from inventories collected over several years. Some trees have likely been removed since, and newer ones won’t appear.</p>
+        <p><strong>It’s mostly street trees.</strong> Jacarandas in private yards generally aren’t counted.</p>
+        <ul class="links">
+            <li><a href="https://github.com/stiles/la-trees/blob/main/README.md">Get the data</a></li>
+            <li><a href="https://www.buymeacoffee.com/mattstiles">Support the project</a></li>
+            <li><a href="https://mattstiles.me">Made by Matt Stiles</a></li>
+        </ul>
+    </dialog>
+
+    <noscript><p class="noscript">This map needs JavaScript. You can also <a href="https://github.com/stiles/la-trees">download the data</a>.</p></noscript>
+
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.37.1/mapbox-gl.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

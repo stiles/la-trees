@@ -6,7 +6,7 @@ This repository contains **1.6 million** records of individual trees in **40+** 
 
 The data are used to create this interactive map showing LA's Jacaranda locations: [https://jacarandamap.com](https://jacarandamap.com). 
 
-![](images/og-image.png?raw=true)
+![](docs/images/og-image.jpg?raw=true)
 
 The data used in the Jacaranda project is too large to store here, but it's on S3 in GeoJSON format: 
 
@@ -15,6 +15,16 @@ The data used in the Jacaranda project is too large to store here, but it's on S
 - [All LA street tree locations (caution: ~500MB)](https://s3.us-west-1.amazonaws.com/stilesdata.com/jacarandas/la_county_tree_locations.geojson)
 
 Questions? [Email me](mailto:mattstiles@gmail.com).
+
+## Jacaranda map
+
+The map is a static page in `docs/`, published with GitHub Pages. To preview it, run `python3 -m http.server 8000 -d docs` and open `http://localhost:8000`.
+
+- `docs/data/basemap.json` sets the Mapbox basemap style
+- `docs/data/places.json` has the tree count and extent for each place
+- `docs/data/trees.bin` has compact tree locations, used to find the closest tree
+
+After the jacaranda GeoJSON changes, run `python3 tools/build_map_data.py` to rebuild the last two files. The tree markers come from a Mapbox tileset that is updated separately in `notebooks/02-process-upload-jacarandas.ipynb`.
 
 ## Municpalities collected, by name
 
