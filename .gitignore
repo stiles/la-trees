@@ -176,3 +176,6 @@ cython_debug/
 # Tree data built by core.update. Published copies are on S3
 data/current/*.parquet
 data/current/*.tmp
+
+# Local instructions for assistants
+handoffs/

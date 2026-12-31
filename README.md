@@ -12,7 +12,7 @@ The data used in the Jacaranda project is too large to store here, but it's on S
 
 - [LA neighborhoods](https://stilesdata.com/la/la_county_hoods.geojson)
 - [Jacaranda tree locations](https://stilesdata.com/jacarandas/lacounty_jacaranda_locations.geojson)
-- [All LA street tree locations (caution: ~500MB)](https://s3.us-west-1.amazonaws.com/stilesdata.com/jacarandas/la_county_tree_locations.geojson)
+- [All LA street tree locations (caution: ~630MB)](https://s3.us-west-1.amazonaws.com/stilesdata.com/jacarandas/la_county_tree_locations.geojson). This file is from May 2024 and is older than the jacaranda file
 
 Questions? [Email me](mailto:mattstiles@gmail.com).
 
@@ -27,15 +27,16 @@ The map is a static page in `docs/`, published with GitHub Pages. To preview it,
 To rebuild the jacaranda data and the last two files, run:
 
 ```bash
+python -m core.update los-angeles unincorporated-la-county
 python -m core.jacarandas
 python tools/build_map_data.py data/processed/lacounty_jacaranda_locations.geojson
 ```
 
-The first command combines the current City of LA and LA County data with the city files. The tree markers come from a Mapbox tileset. To update it, run `python tools/upload_tileset.py` with a new tileset name, then set that name in `docs/app.js`.
+The first command downloads the current City of LA and LA County data to `data/current/`, which isn't stored in this repo. The second combines it with the city files. Don't skip the first on a new copy of the repo, or the map will leave out the City of LA. The tree markers come from a Mapbox tileset. To update it, run `python tools/upload_tileset.py` with a new tileset name, then set that name in `docs/app.js`.
 
 ## Municipalities collected, by name
 
-Counts are records in each file, including vacant planting sites and stumps where a city tracks them. `registry/places.csv` has the exact number of records and trees for each place, along with the age of the data where it's known.
+Counts are records in each file, including vacant planting sites and stumps where a city tracks them. `registry/places.csv` has the exact number of records and trees for each place, along with the age of the data where it's known. For the City of LA and LA County, the table counts the older files stored here. The registry has the current totals.
 
 **Municipality &darr;** | Tree count | Population
 ---------------- | ----------: | ----------:
@@ -65,8 +66,8 @@ Counts are records in each file, including vacant planting sites and stumps wher
 [Lawndale](https://github.com/stiles/la-trees/tree/main/data/municipalities/lawndale) | 7,900 | 32,769
 [Lomita](https://github.com/stiles/la-trees/tree/main/data/municipalities/lomita) | 3,600 | 20,256
 [Long Beach](https://github.com/stiles/la-trees/tree/main/data/municipalities/long-beach) | 140,000 | 462,257
-[Los Angeles City](https://github.com/stiles/la-trees/tree/main/data/municipalities/los-angeles-city) | 545,000 | 3,792,621
-[Los Angeles County](https://github.com/stiles/la-trees/tree/main/data/municipalities/los-angeles-county) | 99,000 | 10,100,000
+[Los Angeles City](https://github.com/stiles/la-trees/tree/main/data/municipalities/los-angeles-city) | 540,600 | 3,792,621
+[Los Angeles County](https://github.com/stiles/la-trees/tree/main/data/municipalities/los-angeles-county) | 96,000 | 10,100,000
 [Malibu](https://github.com/stiles/la-trees/tree/main/data/municipalities/malibu) | 7,400 | 12,645
 [Norwalk](https://github.com/stiles/la-trees/tree/main/data/municipalities/norwalk) | 21,400 | 105,549
 [Palmdale](https://github.com/stiles/la-trees/tree/main/data/municipalities/palmdale) | 19,800 | 152,750

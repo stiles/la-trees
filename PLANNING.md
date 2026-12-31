@@ -31,7 +31,7 @@ Counts and endpoints checked Dec. 31, 2026.
 
 The "In repo" column counts the files in `data/municipalities/`. Current versions of the City of LA and LA County data are built in `data/current/`, which isn't committed.
 
-The City of LA's public layer might not be updated. All 925,735 records were identical on May 3 and Dec. 31, 2026: none added, removed or changed. The city's own system is probably newer, so the city needs a records request too. Ask for diameter, height, condition and dates, which the public layer lacks.
+The City of LA's public layer might not be updated. All 925,735 records were identical on May 3 and Dec. 31, 2026: none added, removed or changed. The city's own system is probably newer, so the city gets a records request too. The letter asks for diameter, height, condition and dates, which the public layer lacks.
 
 ### Problems still to fix
 
@@ -40,6 +40,7 @@ Data:
 - The repo's City of LA file has 540,668 rows but only 278,423 distinct points. Replace it with the TreeKeeper data.
 - Burbank's full inventory, 37,178 records, was only in the combined file on S3. It's now in `burbank-all.geojson`, but about 12% of its points fall outside the city.
 - About 6,100 of the 31,331 points in the Cerritos file are in Norwalk or other cities. The map leaves them out.
+- The countywide file of all trees on S3 dates to May 2024. It lacks the current City of LA and LA County data and several cities that are now on the map.
 - Files mix coordinate systems. Eight or more use State Plane feet (EPSG:2229) in GeoJSON.
 
 ## How places are grouped
@@ -124,7 +125,7 @@ One GitHub Actions workflow runs weekly:
 Notes:
 
 - `core.jacarandas` builds the jacaranda file for step 5. `tools/upload_tileset.py` uploads the Mapbox tileset. It builds the tiles first because Mapbox rejects the GeoJSON. The S3 upload is still done by hand.
-- The workflow needs AWS and Mapbox credentials. The script now uses a local AWS profile.
+- The workflow needs AWS and Mapbox credentials. `core.publish` uses the local AWS profile named in `core/config/settings.yaml`, which has to be set up on each machine.
 - GitHub turns off scheduled workflows in public repos after 60 days without activity. The registry commits prevent that.
 - Dated copies make it possible to report which trees the city added or removed. TreeKeeper doesn't offer that history.
 
@@ -133,11 +134,11 @@ Notes:
 ### Process
 
 1. `python -m tracking.draft --round 2027 --group 3` writes a letter for each city to `tracking/letters/2027/` and adds `draft` rows to `requests.csv`. Use `--slug` for single cities. Cities already logged for the round are skipped.
-2. Send them by hand, then set `status` to `sent` and fill in `sent_date`. Many cities require a web portal, and a person needs to read the replies anyway.
-3. A weekly job opens or updates one GitHub issue listing overdue replies, requests that need follow-up and places past their target age.
+2. StilesBot, Matt's personal assistant, sends the letters, logs each one in `requests.csv` and watches for replies. Its instructions for this round are in `handoffs/records-requests-2027.md`, which is kept locally and not in the repo. Fees, changes to a request and disputes go to Matt first.
+3. StilesBot sends a weekly summary of new files, overdue replies and decisions to make. A weekly job opens or updates one GitHub issue listing places past their target age.
 4. Save the received file, fill in `source_date` and run the same conversion and checks used for live sources.
 
-Under the California Public Records Act, an agency has 10 days to say whether it has records it will release and can extend that by up to 14 days in some cases. Set `next_action_date` to 10 days after sending, then 14 days after an extension notice. Follow up twice before calling the city clerk.
+Under the California Public Records Act, an agency has 10 days to say whether it has records it will release and can extend that by up to 14 days in some cases. Set `next_action_date` to 10 days after sending. After an extension notice, use the date the city gives, or 14 days after the first deadline if it doesn't give one. Follow up twice before calling the city clerk.
 
 ### Schedule
 
@@ -162,7 +163,7 @@ Twice a year, search ArcGIS Online and city open data sites for groups 3 and 4. 
 Send the large-city requests early, since the replies take the longest.
 
 1. Done: build `places.csv` and `requests.csv`, fix the four misplaced files, remove `municipalities/all/` and Simi Valley and correct the README counts.
-2. Send the 15 letters in `tracking/letters/2027/`, for the City of LA, group 3 and Pasadena. Find request contacts for group 4.
+2. Send the 15 letters in `tracking/letters/2027/`, for the City of LA, group 3 and Pasadena, starting Jan. 4, 2027. Find request contacts for group 4.
 3. Done: fix the collectors and run the City of LA and LA County through the common format and checks with `core.update`. Still to do: upload them with `core.publish`.
 4. Done: rebuild and publish the map with the current City of LA and LA County data and the corrected city files. It has 61,339 jacarandas, up from 56,920. Still to do: schedule the weekly workflow for group 1.
 5. Add group 2 and convert the existing city files.
@@ -179,7 +180,7 @@ The plan is working when:
 
 - An API server. Static files on S3 cover the current uses.
 - A separate dashboard. The README table and the weekly issue show the same information.
-- Automatic sending of request emails.
+- A script in this repo that sends requests. StilesBot handles sending and replies.
 - More directory restructuring. Remove the empty `automation/` package and use `docs/` for the map, not `web/`.
 - Updates to the 2012 NGA data, which is a one-time dataset.
 
