@@ -1,0 +1,29 @@
+# How each live source is read. Keys match slugs in registry/places.csv,
+# which has the service URL.
+#
+# fields: common format field -> source field
+# status: values in the source's status field -> site_status
+
+los-angeles:
+  type: wfs
+  layer: Treekeeper:streetsla_UFDSpeciesLabel
+  crs: EPSG:2229
+  fields:
+    source_id: site_id
+    species_raw: tree_common
+    common_name: tree_common
+
+unincorporated-la-county:
+  type: esri
+  fields:
+    source_id: GlobalID
+    species_raw: COMMON_editable
+    common_name: COMMON_editable
+    botanical_name: SCIENTIFIC_NAME
+    dbh_in: EXACT_DBH
+    height_ft: EXACT_HEIG
+    status: Status
+    address: [ADDRESS, PROPSTREET]
+  status:
+    Active: tree
+    Vacant: vacant

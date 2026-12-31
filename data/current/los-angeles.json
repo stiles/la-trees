@@ -1,0 +1,27 @@
+{
+  "place": "los-angeles",
+  "collected_date": "2026-12-31",
+  "source_date": "",
+  "sites": 925735,
+  "trees": 663150,
+  "status": {
+    "tree": 663150,
+    "vacant": 219218,
+    "stump": 24842,
+    "unknown": 10627,
+    "inactive": 7898
+  },
+  "species_share": 100.0,
+  "repeated_points": 33,
+  "share_inside": 100.0,
+  "compared_with": "2026-05-03",
+  "changes": {
+    "added": 0,
+    "removed": 0,
+    "changed": 0,
+    "moved_over_10_feet": 0,
+    "tree_to_vacant_or_stump": 0,
+    "vacant_or_stump_to_tree": 0
+  },
+  "accepted_problems": []
+}

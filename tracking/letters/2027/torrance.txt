@@ -1,0 +1,26 @@
+Subject: Public records request: street tree inventory
+
+Dear records coordinator:
+
+Under the California Public Records Act (Government Code section 7920.000 et seq.), I'm requesting the most recent electronic inventory of street or parkway trees in the City of Torrance.
+
+This might be kept by public works, parks and recreation or another department responsible for trees in the public right of way. If a tree maintenance contractor keeps the inventory for the city, please include the version the contractor holds.
+
+Please provide the data in its original electronic format, such as a shapefile, geodatabase, GeoJSON, CSV or Excel file, rather than a PDF. I'm looking for these fields if the city tracks them:
+
+- Location as latitude and longitude or other map coordinates, or street addresses if there are no coordinates
+- Species, including common and botanical names
+- Trunk diameter, height and condition
+- Planting date
+- Vacant planting sites and stumps
+
+Please also tell me when the inventory was last updated and include any document that explains the fields or codes.
+
+If the inventory is already available on a public website or map, a link to it is enough.
+
+I'm seeking these data as a journalist working in the public interest and not for a commercial purpose. I can receive the records by email. If any part of this request is unclear, or if the full inventory would take a long time to provide, please contact me so we can work it out.
+
+Thank you,
+
+Matt Stiles
+mattstiles@gmail.com

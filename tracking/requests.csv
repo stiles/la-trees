@@ -1,0 +1,93 @@
+slug,round,sent_date,sent_via,contact,reference_number,status,next_action_date,received_date,file_format,notes
+agoura-hills,before-2024,,email,,,received,,,,
+alhambra,before-2024,,email,,,received,,,,Old tracker note: 4/30
+arcadia,before-2024,,email,,,received,,,,
+artesia,before-2024,,portal,,,received,,,,
+azusa,before-2024,,email,,,closed,,,,Old tracker note: 4/18. No file received
+baldwin-park,before-2024,,email,,,closed,,,,Old tracker note: 3/20. No file received
+bell,before-2024,,email,,,closed,,,,Old tracker note: 4/18. No file received
+bell-gardens,before-2024,,email,,,received,,,,
+bellflower,before-2024,,email,,,received,,,,
+burbank,before-2024,,email,,,received,,,,
+calabasas,before-2024,,email,,,closed,,,,Old tracker note: 4/30. No file received
+carson,before-2024,,email,,,received,,,,
+cerritos,before-2024,,email,,,received,,,,
+claremont,before-2024,,email,,,closed,,,,Old tracker note: working w Vince Ramos. No file received
+commerce,before-2024,,portal,,,received,,,pdf,Old tracker note: PDF
+compton,before-2024,,email,,,closed,,,,Old tracker note: 4/30. No file received
+covina,before-2024,,email,,,received,,,,
+cudahy,before-2024,,portal,,,closed,,,,No file received
+culver-city,before-2024,,email,,,received,,,,
+diamond-bar,before-2024,,email,,,received,,,,
+downey,before-2024,,email,,,received,,,,
+duarte,before-2024,,email,,,received,,,,
+el-monte,before-2024,,email,,,received,,,,Old tracker note: 4/30
+el-segundo,before-2024,,email,,,received,,,,
+gardena,before-2024,,email,,,closed,,,,Old tracker note: waiting on WCA?. No file received
+glendale,before-2024,,email,,,received,,,,
+glendora,before-2024,,email,,,received,,,,
+hawaiian-gardens,before-2024,,email,,,closed,,,,No file received
+hawthorne,before-2024,,email,,,closed,,,,No file received
+hermosa-beach,before-2024,,email,,,closed,,,,No file received
+huntington-park,before-2024,,email,,,closed,,,,No file received
+inglewood,before-2024,,portal,,,received,,,,
+la-canada-flintridge,before-2024,,email,,,closed,,,,No file received
+la-mirada,before-2024,,email,,,received,,,,
+la-puente,before-2024,,email,,,closed,,,,No file received
+la-verne,before-2024,,email,,,received,,,,
+lakewood,before-2024,,email,,,closed,,,,No file received
+lancaster,before-2024,,email,,,received,,,,Old tracker note: 5/2
+lawndale,before-2024,,email,,,received,,,,
+lomita,before-2024,,email,,,received,,,,
+long-beach,before-2024,,portal,,,received,,,,
+lynwood,before-2024,,portal,,,no_records,,,,Old tracker note: NO RESPONSIVE RECORDS
+malibu,before-2024,,email,,,received,,,,
+manhattan-beach,before-2024,,email,,,closed,,,,Old tracker note: 4/15. No file received
+maywood,before-2024,,email,,,closed,,,,No file received
+monrovia,before-2024,,email,,,closed,,,,No file received
+montebello,before-2024,,portal,,,closed,,,,No file received
+monterey-park,before-2024,,email,,,closed,,,,Old tracker note: 3/20. No file received
+norwalk,before-2024,,email,,,received,,,,
+palmdale,before-2024,,email,,,received,,,,
+palos-verdes-estates,before-2024,,email,,,closed,,,,No file received
+paramount,before-2024,,email,,,received,,,,
+pico-rivera,before-2024,,email,,,closed,,,,No file received
+pomona,before-2024,,email,,,received,,,,
+rancho-palos-verdes,before-2024,,email,,,received,,,,
+redondo-beach,before-2024,,portal,,,received,,,,
+rolling-hills-estates,before-2024,,email,,,closed,,,,No file received
+rosemead,before-2024,,email,,,closed,,,,No file received
+san-dimas,before-2024,,email,,,received,,,,
+san-fernando,before-2024,,email,,,received,,,,
+san-gabriel,before-2024,,email,,,received,,,,
+san-marino,before-2024,,email,,,received,,,,
+santa-clarita,before-2024,,email,,,received,,,,
+santa-fe-springs,before-2024,,email,,,received,,,,
+sierra-madre,before-2024,,email,,,closed,,,,No file received
+signal-hill,before-2024,,email,,,closed,,,,No file received
+south-el-monte,before-2024,,email,,,closed,,,,No file received
+south-gate,before-2024,,portal,,,received,,,,
+south-pasadena,before-2024,,email,,,received,,,,
+temple-city,before-2024,,email,,,received,,,,
+torrance,before-2024,,portal,,,closed,,,,Old tracker note: resubmitted 3/30. No file received
+unincorporated-la-county,before-2024,,email,,,received,,,,"Old tracker note: esri rest api endpoint has 145,000"
+walnut,before-2024,,email,,,received,,,,
+west-covina,before-2024,,portal,,,closed,,,,No file received
+west-hollywood,before-2024,,portal,,,received,,,,
+westlake-village,before-2024,,portal,,,no_records,,,,Old tracker note: they claim (4/29) no electronic
+whittier,before-2024,,portal,,,received,,,,
+long-beach,2027,,portal,https://www.longbeach.gov/PRA,,draft,,,,
+santa-clarita,2027,,portal,https://santaclarita.gov/city-clerk/,,draft,,,,
+glendale,2027,,portal,https://www.glendaleca.gov/government/departments/city-clerk/services/public-records-request,,draft,,,,
+lancaster,2027,,portal,https://cityoflancasterca.justfoia.com/publicportal,,draft,,,,
+palmdale,2027,,portal,https://palmdaleca.justfoia.com/publicportal,,draft,,,,
+pomona,2027,,portal,https://pomona.govqa.us/WEBAPP/_rs/RequestSelect.aspx,,draft,,,,
+torrance,2027,,portal,https://www.torranceca.gov/our-city/public-records,,draft,,,,
+downey,2027,,portal,https://downeyca.justfoia.com/publicportal,,draft,,,,
+west-covina,2027,,portal,https://westcovina.gov/183/Public-Records-Act-Requests,,draft,,,,
+el-monte,2027,,email,cityclerk@elmonteca.gov,,draft,,,,
+burbank,2027,,email,cityclerks@burbankca.gov,,draft,,,,
+inglewood,2027,,email,athompson@cityofinglewood.org,,draft,,,,
+norwalk,2027,,portal,https://norwalkca.justfoia.com/publicportal,,draft,,,,
+pasadena,2027,,portal,https://egov1.cityofpasadena.net/Apps/PRAS2/Form/Request.aspx,,draft,,,,
+los-angeles,2027,,portal,https://lacity.nextrequest.com/requests/new,,draft,,,,

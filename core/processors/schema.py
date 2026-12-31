@@ -1,224 +1,108 @@
-"""
-Unified data schema for tree datasets
-"""
-from typing import Dict, List, Optional, Any
-from dataclasses import dataclass
-from enum import Enum
+"""Convert source records to the common format described in PLANNING.md."""
 
-class DataSource(Enum):
-    """Enumeration of data sources"""
-    LA_CITY_TREEKEEPER = "la_city_treekeeper"
-    BEVERLY_HILLS = "beverly_hills"
-    PASADENA = "pasadena"
-    SANTA_MONICA = "santa_monica"
-    LONG_BEACH = "long_beach"
-    LA_COUNTY = "la_county"
-    NGA_HISTORICAL = "nga_historical"
-    MANUAL_CPRA = "manual_cpra"
+import re
 
-@dataclass
-class TreeRecord:
-    """Standardized tree record structure"""
-    # Core identification
-    source_id: str                    # Original ID from source system
-    source: DataSource               # Data source
-    
-    # Geographic information
-    latitude: float
-    longitude: float
-    coordinate_system: str = "EPSG:4326"
-    
-    # Tree information
-    common_name: Optional[str] = None
-    scientific_name: Optional[str] = None
-    species: Optional[str] = None    # Fallback species field
-    
-    # Physical characteristics
-    diameter_breast_height: Optional[float] = None  # DBH in inches
-    height: Optional[float] = None                   # Height in feet
-    canopy_diameter: Optional[float] = None          # Canopy width in feet
-    
-    # Location details
-    address: Optional[str] = None
-    street_name: Optional[str] = None
-    side_of_street: Optional[str] = None
-    
-    # Administrative information
-    municipality: Optional[str] = None
-    neighborhood: Optional[str] = None
-    council_district: Optional[str] = None
-    
-    # Tree status and maintenance
-    condition: Optional[str] = None
-    health_status: Optional[str] = None
-    planted_date: Optional[str] = None
-    maintenance_status: Optional[str] = None
-    
-    # Data provenance
-    collected_date: Optional[str] = None
-    last_updated: Optional[str] = None
-    data_quality_score: Optional[float] = None
-    
-    # Original attributes (for reference)
-    original_attributes: Optional[Dict[str, Any]] = None
+import geopandas as gpd
+import pandas as pd
 
-class SchemaMapper:
-    """Maps source-specific schemas to unified schema"""
-    
-    # Field mapping definitions for each source
-    FIELD_MAPPINGS = {
-        DataSource.LA_CITY_TREEKEEPER: {
-            "source_id": "site_id",
-            "common_name": "tree_common",
-            "scientific_name": "scientific",
-            "diameter_breast_height": "dbh",
-            "address": "address",
-            "street_name": "street",
-            "side_of_street": "side",
-            "condition": "condition",
-            "planted_date": "date_planted",
-            "maintenance_status": "maintenance"
-        },
-        DataSource.BEVERLY_HILLS: {
-            "source_id": "OBJECTID",
-            "common_name": "COMMON_NAM",
-            "scientific_name": "SCIENTIFIC",
-            "diameter_breast_height": "DBH",
-            "address": "ADDRESS"
-        },
-        DataSource.PASADENA: {
-            "source_id": "OBJECTID", 
-            "common_name": "Species",
-            "street_name": "Street",
-            "condition": "Condition"
-        },
-        # Add more mappings as needed
-    }
-    
-    # Species name standardization
-    SPECIES_ALIASES = {
-        # Common variations and misspellings
-        "jacaranda mimosifolia": "Jacaranda mimosifolia",
-        "jacaranda": "Jacaranda mimosifolia",
-        "blue jacaranda": "Jacaranda mimosifolia",
-        "ficus microcarpa": "Ficus microcarpa",
-        "indian laurel fig": "Ficus microcarpa",
-        # Add more standardizations
-    }
-    
-    @classmethod
-    def map_record(cls, source_data: Dict[str, Any], source: DataSource) -> TreeRecord:
-        """Map source data to standardized TreeRecord"""
-        
-        # Get field mapping for this source
-        field_map = cls.FIELD_MAPPINGS.get(source, {})
-        
-        # Extract coordinates
-        geometry = source_data.get('geometry', {})
-        coords = geometry.get('coordinates', [0, 0])
-        
-        # Map fields using the field mapping
-        mapped_data = {}
-        for standard_field, source_field in field_map.items():
-            if source_field in source_data.get('properties', {}):
-                mapped_data[standard_field] = source_data['properties'][source_field]
-        
-        # Create TreeRecord with mapped data
-        record = TreeRecord(
-            source_id=mapped_data.get('source_id', ''),
-            source=source,
-            latitude=coords[1] if len(coords) > 1 else 0,
-            longitude=coords[0] if len(coords) > 0 else 0,
-            **{k: v for k, v in mapped_data.items() if k != 'source_id'}
-        )
-        
-        # Standardize species names
-        if record.common_name:
-            record.common_name = cls._standardize_species_name(record.common_name)
-        
-        # Store original attributes for reference
-        record.original_attributes = source_data.get('properties', {})
-        
-        return record
-    
-    @classmethod
-    def _standardize_species_name(cls, name: str) -> str:
-        """Standardize species names using aliases"""
-        if not name:
-            return name
-        
-        # Clean and normalize
-        clean_name = name.strip().lower()
-        
-        # Check aliases
-        return cls.SPECIES_ALIASES.get(clean_name, name.strip())
-    
-    @classmethod
-    def to_geojson_feature(cls, record: TreeRecord) -> Dict[str, Any]:
-        """Convert TreeRecord to GeoJSON feature"""
-        
-        # Build properties dict with non-null values
-        properties = {}
-        for field, value in record.__dict__.items():
-            if field not in ['latitude', 'longitude', 'coordinate_system', 'original_attributes']:
-                if value is not None:
-                    # Convert enum to string
-                    if isinstance(value, Enum):
-                        properties[field] = value.value
-                    else:
-                        properties[field] = value
-        
-        return {
-            "type": "Feature",
-            "geometry": {
-                "type": "Point",
-                "coordinates": [record.longitude, record.latitude]
-            },
-            "properties": properties
-        }
-    
-    @classmethod
-    def validate_record(cls, record: TreeRecord) -> List[str]:
-        """Validate a tree record and return list of issues"""
-        issues = []
-        
-        # Check required fields
-        if not record.source_id:
-            issues.append("Missing source_id")
-        
-        if not record.latitude or not record.longitude:
-            issues.append("Missing coordinates")
-        
-        # Check coordinate bounds (LA County approximate)
-        if record.latitude < 33.7 or record.latitude > 34.8:
-            issues.append(f"Latitude {record.latitude} outside LA County bounds")
-        
-        if record.longitude < -118.9 or record.longitude > -117.6:
-            issues.append(f"Longitude {record.longitude} outside LA County bounds")
-        
-        # Check for unknown species
-        if not record.common_name or record.common_name.lower() in ['unknown', 'vacant site', 'stump']:
-            issues.append("Unknown or missing species")
-        
-        return issues
+COLUMNS = [
+    "place",
+    "source_id",
+    "site_status",
+    "species_raw",
+    "common_name",
+    "botanical_name",
+    "dbh_in",
+    "height_ft",
+    "dbh_raw",
+    "height_raw",
+    "address",
+    "source_date",
+    "collected_date",
+    "geometry",
+]
 
-# Standard export schema for APIs and downloads
-EXPORT_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "source_id": {"type": "string"},
-        "source": {"type": "string"},
-        "latitude": {"type": "number"},
-        "longitude": {"type": "number"}, 
-        "common_name": {"type": ["string", "null"]},
-        "scientific_name": {"type": ["string", "null"]},
-        "diameter_breast_height": {"type": ["number", "null"]},
-        "height": {"type": ["number", "null"]},
-        "address": {"type": ["string", "null"]},
-        "municipality": {"type": ["string", "null"]},
-        "condition": {"type": ["string", "null"]},
-        "collected_date": {"type": ["string", "null"]},
-        "last_updated": {"type": ["string", "null"]}
-    },
-    "required": ["source_id", "source", "latitude", "longitude"]
-}
+# Checked in order against the species text. These values mean the record
+# isn't a standing tree, or that the source doesn't say what it is.
+SPECIES_STATUS = [
+    ("stump", r"\bstump\b"),
+    ("vacant", r"\bvacant\b|planting (?:site|space)|potential site|replanting site"),
+    ("inactive", r"obsolete site|unsuitable site"),
+    ("unknown", r"myla311 added"),
+]
+
+
+def clean_text(series):
+    text = series.astype("string").str.replace(r"\s+", " ", regex=True).str.strip()
+    return text.mask(text.str.lower().isin(["", "none", "null", "n/a"]))
+
+
+def clean_number(series):
+    """Return numbers above zero. Sources use zero for sites with no measurement."""
+    numbers = pd.to_numeric(series, errors="coerce")
+    return numbers.where(numbers > 0).astype("float64")
+
+
+def join_text(frame, columns):
+    parts = [
+        clean_text(frame[c].astype("string").str.replace(r"\.0$", "", regex=True)) for c in columns
+    ]
+    joined = parts[0].fillna("")
+    for part in parts[1:]:
+        joined = joined + " " + part.fillna("")
+    return clean_text(joined)
+
+
+def site_status(species, source_status, status_map):
+    """Use the source's own status, then let the species text override trees."""
+    if source_status is None:
+        status = pd.Series("tree", index=species.index, dtype="string")
+        status = status.mask(species.isna(), "unknown")
+    else:
+        status = source_status.map(status_map or {}).astype("string").fillna("unknown")
+    text = species.fillna("")
+    decided = pd.Series(False, index=species.index)
+    for value, pattern in SPECIES_STATUS:
+        match = text.str.contains(pattern, flags=re.I, regex=True) & ~decided
+        status = status.mask(match, value)
+        decided |= match
+    return status
+
+
+def convert(download, place, source, collected_date):
+    """Return a GeoDataFrame in the common format, in EPSG:4326."""
+    fields = source["fields"]
+    raw = gpd.GeoDataFrame.from_features(download.features, crs=download.crs)
+    named = [c for value in fields.values() for c in (value if isinstance(value, list) else [value])]
+    missing = sorted(set(named) - set(raw.columns))
+    if missing:
+        raise ValueError(f"{place}: source no longer has these fields: {', '.join(missing)}")
+
+    empty = pd.Series(pd.NA, index=raw.index, dtype="string")
+    out = pd.DataFrame(index=raw.index)
+    out["place"] = place
+    out["source_id"] = raw[fields["source_id"]].astype("string")
+    out["species_raw"] = raw[fields["species_raw"]].astype("string")
+    species = clean_text(raw[fields["species_raw"]])
+    out["site_status"] = site_status(
+        species, raw[fields["status"]] if "status" in fields else None, source.get("status")
+    )
+    is_tree = out["site_status"] == "tree"
+    for name in ("common_name", "botanical_name"):
+        text = clean_text(raw[fields[name]]).str.lower() if name in fields else empty
+        out[name] = text.where(is_tree)
+    for name, original in (("dbh_in", "dbh_raw"), ("height_ft", "height_raw")):
+        has = name in fields
+        out[name] = clean_number(raw[fields[name]]) if has else pd.Series(float("nan"), raw.index)
+        text = clean_text(raw[fields[name]]) if has else empty
+        numeric = pd.to_numeric(text, errors="coerce").notna()
+        out[original] = text.mask(numeric)
+    address = fields.get("address")
+    if address:
+        out["address"] = join_text(raw, address if isinstance(address, list) else [address])
+    else:
+        out["address"] = empty
+    out["source_date"] = download.last_edited or None
+    out["source_date"] = out["source_date"].astype("string")
+    out["collected_date"] = collected_date
+    return gpd.GeoDataFrame(out, geometry=raw.geometry, crs=raw.crs).to_crs(4326)[COLUMNS]

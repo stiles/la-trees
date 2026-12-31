@@ -1,34 +1,15 @@
-# Core data processing
-geopandas>=0.14.0
+# Used by core.update
+boto3>=1.28.0
+geopandas>=1.0.0
 pandas>=2.0.0
+pyarrow>=14.0.0
+pyogrio>=0.7.0
+pyyaml>=6.0
 requests>=2.31.0
-pyproj>=3.6.0
-
-# File format support
-fiona>=1.9.0
 shapely>=2.0.0
 
-# Configuration and utilities
-pyyaml>=6.0
-tqdm>=4.65.0
+# Used by scripts in tools/analysis
+beautifulsoup4>=4.12.0
 
-# Cloud storage
-boto3>=1.28.0
-
-# API framework (optional)
-fastapi>=0.100.0
-uvicorn>=0.23.0
-
-# Scheduling
-schedule>=1.2.0
-
-# Data validation
-jsonschema>=4.18.0
-
-# Database for tracking
-sqlite3
-
-# Development and testing
+# Tests
 pytest>=7.4.0
-black>=23.7.0
-flake8>=6.0.0

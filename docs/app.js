@@ -1,7 +1,7 @@
 mapboxgl.accessToken = 'pk.eyJ1Ijoic3RpbGVzIiwiYSI6ImNsd3Rpc3V2aTAzeXUydm9sMHdoN210b2oifQ.66AJmPYxe2ixku1o7Rwdlg';
 
 const TREE_SOURCE = 'jacarandas';
-const TREE_SOURCE_LAYER = 'jacaranda_tree_locations_v4';
+const TREE_SOURCE_LAYER = 'jacaranda_tree_locations_v5';
 const TREE_LAYERS = ['trees-dots', 'trees-canopy'];
 // Jacaranda purple from hues.la
 const VIOLET = '#7868be';
@@ -144,7 +144,7 @@ function canopyImage() {
 }
 
 map.on('style.load', () => {
-    map.addSource(TREE_SOURCE, { type: 'vector', url: 'mapbox://stiles.d9q03bc5' });
+    map.addSource(TREE_SOURCE, { type: 'vector', url: 'mapbox://stiles.jacaranda_tree_locations_v5' });
     map.addSource('selected', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addImage('canopy', canopyImage(), { pixelRatio: 2 });
 
@@ -347,7 +347,7 @@ function showDetail(title, subtitle, content) {
 function goHome({ focus = sheet.contains(document.activeElement) } = {}) {
     isHome = true;
     clearSelection();
-    $('sheet-heading').textContent = '57,000 jacarandas';
+    $('sheet-heading').textContent = '61,000 jacarandas';
     $('sheet-sub').textContent = seasonNote;
     $('sheet-close').hidden = true;
     $('browse').hidden = false;

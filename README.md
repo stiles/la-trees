@@ -24,20 +24,29 @@ The map is a static page in `docs/`, published with GitHub Pages. To preview it,
 - `docs/data/places.json` has the tree count and extent for each place
 - `docs/data/trees.bin` has compact tree locations, used to find the closest tree
 
-After the jacaranda GeoJSON changes, run `python3 tools/build_map_data.py` to rebuild the last two files. The tree markers come from a Mapbox tileset that is updated separately in `notebooks/02-process-upload-jacarandas.ipynb`.
+To rebuild the jacaranda data and the last two files, run:
 
-## Municpalities collected, by name
+```bash
+python -m core.jacarandas
+python tools/build_map_data.py data/processed/lacounty_jacaranda_locations.geojson
+```
+
+The first command combines the current City of LA and LA County data with the city files. The tree markers come from a Mapbox tileset. To update it, run `python tools/upload_tileset.py` with a new tileset name, then set that name in `docs/app.js`.
+
+## Municipalities collected, by name
+
+Counts are records in each file, including vacant planting sites and stumps where a city tracks them. `registry/places.csv` has the exact number of records and trees for each place, along with the age of the data where it's known.
 
 **Municipality &darr;** | Tree count | Population
 ---------------- | ----------: | ----------:
 [Agoura Hills](https://github.com/stiles/la-trees/tree/main/data/municipalities/agoura-hills) | 5,100 | 20,330
 [Alhambra](https://github.com/stiles/la-trees/tree/main/data/municipalities/alhambra) | 20,100 | 83,653
 [Arcadia](https://github.com/stiles/la-trees/tree/main/data/municipalities/arcadia) | 15,600 | 56,364
-[Artesia](https://github.com/stiles/la-trees/tree/main/data/municipalities/artesia) | 2,500 | 16,522
+[Artesia](https://github.com/stiles/la-trees/tree/main/data/municipalities/artesia) | 2,950 | 16,522
 [Bell Gardens](https://github.com/stiles/la-trees/tree/main/data/municipalities/bell-gardens) | 7,000 | 42,072
 [Bellflower](https://github.com/stiles/la-trees/tree/main/data/municipalities/bellflower) | 8,400 | 76,616
-[Beverly Hills](https://github.com/stiles/la-trees/tree/main/data/municipalities/beverly-hills) | 29,000 | 34,109
-[Burbank](https://github.com/stiles/la-trees/tree/main/data/municipalities/burbank) | 37,000 | 103,340
+[Beverly Hills](https://github.com/stiles/la-trees/tree/main/data/municipalities/beverly-hills) | 27,000 | 34,109
+[Burbank](https://github.com/stiles/la-trees/tree/main/data/municipalities/burbank) | 37,100 | 103,340
 [Carson](https://github.com/stiles/la-trees/tree/main/data/municipalities/carson) | 22,500 | 91,714
 [Cerritos](https://github.com/stiles/la-trees/tree/main/data/municipalities/cerritos) | 31,300 | 49,041
 [Covina](https://github.com/stiles/la-trees/tree/main/data/municipalities/covina) | 14,600 | 47,796
@@ -45,39 +54,38 @@ After the jacaranda GeoJSON changes, run `python3 tools/build_map_data.py` to re
 [Diamond Bar](https://github.com/stiles/la-trees/tree/main/data/municipalities/diamond-bar) | 20,100 | 55,544
 [Downey](https://github.com/stiles/la-trees/tree/main/data/municipalities/downey) | 18,500 | 111,772
 [Duarte](https://github.com/stiles/la-trees/tree/main/data/municipalities/duarte) | 7,900 | 21,321
-[El Monte](https://github.com/stiles/la-trees/tree/main/data/municipalities/el-monte) | 11,000 | 113,475
+[El Monte](https://github.com/stiles/la-trees/tree/main/data/municipalities/el-monte) | 11,600 | 113,475
 [El Segundo](https://github.com/stiles/la-trees/tree/main/data/municipalities/el-segundo) | 6,400 | 16,654
 [Glendale](https://github.com/stiles/la-trees/tree/main/data/municipalities/glendale) | 56,000 | 203,054
 [Glendora](https://github.com/stiles/la-trees/tree/main/data/municipalities/glendora) | 12,600 | 50,073
 [Inglewood](https://github.com/stiles/la-trees/tree/main/data/municipalities/inglewood) | 21,800 | 109,673
 [La Mirada](https://github.com/stiles/la-trees/tree/main/data/municipalities/la-mirada) | 17,000 | 48,527
+[La Verne](https://github.com/stiles/la-trees/tree/main/data/municipalities/la-verne) | 11,100 | 31,063
 [Lancaster](https://github.com/stiles/la-trees/tree/main/data/municipalities/lancaster) | 46,000 | 160,316
-[Lawndale](https://github.com/stiles/la-trees/tree/main/data/municipalities/lawndale) | 7,400 | 32,769
-[Lomita](https://github.com/stiles/la-trees/tree/main/data/municipalities/lomita) | 3,000 | 20,256
+[Lawndale](https://github.com/stiles/la-trees/tree/main/data/municipalities/lawndale) | 7,900 | 32,769
+[Lomita](https://github.com/stiles/la-trees/tree/main/data/municipalities/lomita) | 3,600 | 20,256
 [Long Beach](https://github.com/stiles/la-trees/tree/main/data/municipalities/long-beach) | 140,000 | 462,257
 [Los Angeles City](https://github.com/stiles/la-trees/tree/main/data/municipalities/los-angeles-city) | 545,000 | 3,792,621
 [Los Angeles County](https://github.com/stiles/la-trees/tree/main/data/municipalities/los-angeles-county) | 99,000 | 10,100,000
 [Malibu](https://github.com/stiles/la-trees/tree/main/data/municipalities/malibu) | 7,400 | 12,645
 [Norwalk](https://github.com/stiles/la-trees/tree/main/data/municipalities/norwalk) | 21,400 | 105,549
-[Palmdale](https://github.com/stiles/la-trees/tree/main/data/municipalities/palmdale) | 19,000 | 152,750
+[Palmdale](https://github.com/stiles/la-trees/tree/main/data/municipalities/palmdale) | 19,800 | 152,750
 [Paramount](https://github.com/stiles/la-trees/tree/main/data/municipalities/paramount) | 7,800 | 54,098
-[Pasadena](https://github.com/stiles/la-trees/tree/main/data/municipalities/pasadena) | 71,000 | 137,122
+[Pasadena](https://github.com/stiles/la-trees/tree/main/data/municipalities/pasadena) | 57,000 | 137,122
 [Pomona](https://github.com/stiles/la-trees/tree/main/data/municipalities/pomona) | 50,000 | 149,058
 [Rancho Palos Verdes](https://github.com/stiles/la-trees/tree/main/data/municipalities/rancho-palos-verdes) | 13,500 | 41,643
-[Redondo Beach](https://github.com/stiles/la-trees/tree/main/data/municipalities/redondo-beach) | 13,000 | 66,748
+[Redondo Beach](https://github.com/stiles/la-trees/tree/main/data/municipalities/redondo-beach) | 13,600 | 66,748
 [San Dimas](https://github.com/stiles/la-trees/tree/main/data/municipalities/san-dimas) | 10,400 | 33,371
 [San Fernando](https://github.com/stiles/la-trees/tree/main/data/municipalities/san-fernando) | 9,500 | 23,645
 [San Gabriel](https://github.com/stiles/la-trees/tree/main/data/municipalities/san-gabriel) | 9,900 | 39,718
 [San Marino](https://github.com/stiles/la-trees/tree/main/data/municipalities/san-marino) | 9500 | 13147
 [Santa Clarita](https://github.com/stiles/la-trees/tree/main/data/municipalities/santa-clarita) | 112,000 | 210,888
 [Santa Fe Springs](https://github.com/stiles/la-trees/tree/main/data/municipalities/santa-fe-springs) | 8,700 | 16,223
-[Santa Monica](https://github.com/stiles/la-trees/tree/main/data/municipalities/santa-monica) | 32,000 | 89,736
+[Santa Monica](https://github.com/stiles/la-trees/tree/main/data/municipalities/santa-monica) | 35,200 | 89,736
 [South Gate](https://github.com/stiles/la-trees/tree/main/data/municipalities/south-gate) | 20,900 | 94,396
 [South Pasadena](https://github.com/stiles/la-trees/tree/main/data/municipalities/south-pasadena) | 11,400 | 25,619
 [Temple City](https://github.com/stiles/la-trees/tree/main/data/municipalities/temple-city) | 9,000 | 35,558
-[Ventura County/Simi Valley](https://github.com/stiles/la-trees/tree/main/data/municipalities/ventura-county/simi-valley) | 16,400 | 126,000
-[Walnut](https://github.com/stiles/la-trees/tree/main/data/municipalities/walnut) | 3,200 | 29,172
-[West Covina](https://github.com/stiles/la-trees/tree/main/data/municipalities/west-covina) | 33,000 | 106,098
+[Walnut](https://github.com/stiles/la-trees/tree/main/data/municipalities/walnut) | 3,000 | 29,172
 [West Hollywood](https://github.com/stiles/la-trees/tree/main/data/municipalities/west-hollywood) | 9,000 | 34,399
 [Whittier](https://github.com/stiles/la-trees/tree/main/data/municipalities/whittier) | 27,800 | 85,331
 
@@ -95,11 +103,19 @@ Much of the overall city series (including the buildings features for each) is a
 
 ## Treekeeper
 
-The City of Los Angeles uses [TreeKeeper](https://www.davey.com/consulting/urban-forestry-consulting/treekeeper/) software to manage its street tree inventory, containing over 920,000 individual tree records with locations and species (`tree_common`) information. The repository includes a Python script (`scripts/fetch_la_treekeeper.py`) that downloads this dataset directly from the city's WFS service using the `streetsla_UFDSpeciesLabel` layer, which contains both geographic coordinates and tree species data in a single endpoint.
+The City of Los Angeles uses [TreeKeeper](https://www.davey.com/consulting/urban-forestry-consulting/treekeeper/) software to manage its street tree inventory, with more than 920,000 records that have a location and species (`tree_common`). About 663,000 are identified as trees. The rest are mostly vacant planting sites and stumps. The city's WFS service has these records in one layer, `streetsla_UFDSpeciesLabel`.
 
-The script downloads data in 5,000-feature chunks, transforms coordinates from California State Plane Zone V to standard latitude/longitude and then exports the results to multiple formats including GeoJSON, zipped Shapefile and zipped File Geodatabase. All the files are uploaded to S3. This method bypasses the gnarly authentication and rate-limiting issues when dealing with TreeKeeper's internal APIs.
+To download and check the latest version, install `requirements.txt` and run:
 
-Download from S3 (current as of May 3, 2026): [Shapefile](https://stilesdata.com/trees/los-angeles/la_street_trees_shp.zip), [GeoJSON](https://stilesdata.com/trees/los-angeles/la_street_trees_latlon.geojson), [GDB](la_street_trees_gdb.zip).
+```
+python -m core.update los-angeles
+```
+
+This converts the locations from California State Plane Zone V to latitude and longitude, checks the result against the last version and saves it to `data/current/`. The same command works for `unincorporated-la-county`. Sources are listed in `core/config/sources.yaml`.
+
+`python -m core.publish los-angeles` uploads GeoJSON, shapefile, geodatabase and Parquet files to S3. Add `--dry-run` to build them without uploading.
+
+Download from S3 (current as of May 3, 2026): [Shapefile](https://stilesdata.com/trees/los-angeles/la_street_trees_shp.zip), [GeoJSON](https://stilesdata.com/trees/los-angeles/la_street_trees_latlon.geojson), [GDB](https://stilesdata.com/trees/los-angeles/la_street_trees_gdb.zip).
 
 ## Etc.
 

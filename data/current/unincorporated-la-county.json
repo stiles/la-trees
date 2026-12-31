@@ -1,0 +1,21 @@
+{
+  "place": "unincorporated-la-county",
+  "collected_date": "2026-12-31",
+  "source_date": "2026-12-31",
+  "edited_at": 1798749010396,
+  "sites": 196634,
+  "trees": 166834,
+  "status": {
+    "tree": 166834,
+    "vacant": 29765,
+    "stump": 35
+  },
+  "species_share": 99.97,
+  "repeated_points": 43,
+  "share_inside": 99.75,
+  "compared_with": "",
+  "changes": {},
+  "accepted_problems": [
+    "tree count changed +73.8%, from 95,989 to 166,834"
+  ]
+}

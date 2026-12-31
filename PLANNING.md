@@ -1,175 +1,188 @@
-# LA Trees Repository Overhaul Plan
+# LA trees plan
 
-## Overview
+## Goal
 
-Transform this repository from a static collection of LA County tree data into a dynamic, automated system focused on keeping City of LA tree data current while maintaining historical municipal datasets and supporting jacarandamap.com.
+Keep public tree data for Los Angeles County as current as each source allows, in one consistent format, with as little manual work as possible.
 
-## Current state
+Attention goes first to the City of Los Angeles, then unincorporated LA County and the largest cities. Every other city gets a records request on a fixed cycle. Some data will be years old. That's acceptable if the age is recorded and visible.
 
-**Assets:**
-- 1.6M tree records across 40+ LA County municipalities
-- Robust LA City TreeKeeper collection script (~920k trees)
-- Service discovery scripts for Esri and TreeKeeper endpoints
-- Established S3 distribution pipeline
-- Active jacarandamap.com integration
+## Where things stand
 
-**Challenges:**
-- Data becomes stale quickly without regular updates
-- Manual CPRA requests are time-intensive and hard to track
-- No systematic monitoring of data freshness
-- Mixed automated and manual collection methods
+Counts and endpoints checked Dec. 31, 2026.
 
-## Goals
+### Coverage
 
-### Primary
-Keep LA City tree data current with daily/weekly automated updates
+- 48 of the county's 88 cities have a spatial file in the repo. Unincorporated LA County does too.
+- 40 cities have no usable spatial data. 32 were asked before and eight never were: Avalon, Bradbury, Hidden Hills, Industry, Irwindale, La Habra Heights, Rolling Hills and Vernon.
+- The largest gaps are Torrance, West Covina, Compton, Hawthorne, Lakewood and Baldwin Park.
+- Most files were added in one commit on March 23, 2024, and are older than that. Nine have dates inside them, which run from 2016 to 2019. The age of most others is unknown.
 
-### Secondary  
-- Maintain historical LA County municipal data collection
-- Support jacarandamap.com with fresh data
-- Create systematic tracking for CPRA requests
-- Expand automated collection to other live services
+### Live sources
 
-## Architecture
+| Source | Live records | In repo | Last edited | Notes |
+| --- | ---: | ---: | --- | --- |
+| City of Los Angeles | 925,735 | 540,668 | Not published | Only `site_id` and `tree_common`. About 663,000 are trees. The rest are vacant sites, stumps, 7,898 obsolete sites and 10,627 sites added through MyLA311 with no species |
+| LA County Public Works | 196,634 | 96,053 | Dec. 31, 2026 | 166,843 active and 29,791 vacant. Has species, diameter and height |
+| Pasadena | 57,070 | 57,070 | March 14, 2023 | Works, but the city isn't updating it |
+| Santa Monica | 34,992 | 35,235 | Not published | Works |
+| Beverly Hills | 27,468 | 26,955 | Not published | Species only. Item page modified June 2024 |
+| Marina del Rey | 1,730 | None | Dec. 24, 2026 | Run by County Beaches and Harbors |
+| Long Beach | No inventory found | 140,822 | | The portal dataset has 1,728 grant-funded trees. The full inventory needs a request |
 
-```
-la-trees/
-├── core/                     # Main LA City data pipeline
-│   ├── collectors/           # Automated collection scripts
-│   │   ├── treekeeper.py    # Enhanced LA City collector
-│   │   ├── esri_services.py # Multi-city Esri collector
-│   │   └── base.py          # Common collection utilities
-│   ├── processors/           # Data validation & conversion
-│   │   ├── validator.py     # Quality checks & validation
-│   │   ├── converter.py     # Format conversion utilities
-│   │   └── schema.py        # Unified data schema
-│   └── config/              # Service endpoints & settings
-│       ├── endpoints.yaml   # Known service URLs
-│       └── settings.yaml    # Collection parameters
-├── automation/              # Scheduling & monitoring
-│   ├── scheduler.py         # Automated run scheduling
-│   ├── monitor.py           # Data freshness monitoring
-│   └── alerts.py            # Change detection & notifications
-├── tracking/                # CPRA request tracking
-│   ├── requests.py          # CPRA request management
-│   ├── database.sqlite      # Request tracking database
-│   └── templates/           # Email templates for requests
-├── data/
-│   ├── current/             # Latest datasets
-│   │   ├── la-city/         # Primary LA City data
-│   │   └── live-services/   # Other automated sources
-│   ├── archives/            # Historical snapshots
-│   └── municipalities/      # Static CPRA datasets (legacy)
-├── api/                     # Data serving endpoints
-│   ├── server.py            # Simple API server
-│   └── endpoints/           # API route definitions
-├── web/                     # Jacaranda map assets
-│   ├── index.html
-│   ├── style.css
-│   └── app.js
-└── tools/                   # Utilities & one-off scripts
-    ├── migration/           # Repository restructuring scripts
-    └── analysis/            # Data analysis notebooks
-```
+The "In repo" column counts the files in `data/municipalities/`. Current versions of the City of LA and LA County data are built in `data/current/`, which isn't committed.
 
-## Implementation phases
+The City of LA's public layer might not be updated. All 925,735 records were identical on May 3 and Dec. 31, 2026: none added, removed or changed. The city's own system is probably newer, so the city needs a records request too. Ask for diameter, height, condition and dates, which the public layer lacks.
 
-### Phase 1: Enhanced LA city pipeline
-**Timeline:** Week 1-2
+### Problems still to fix
 
-- Restructure repository with new directory layout
-- Enhance TreeKeeper script with change detection
-- Add data freshness tracking and quality monitoring
-- Implement automated scheduling (GitHub Actions)
-- Create unified data registry
+Data:
 
-**Deliverables:**
-- Daily automated LA City updates
-- Data freshness dashboard
-- Multi-format exports (GeoJSON, Shapefile, Parquet)
-- Quality monitoring reports
+- The repo's City of LA file has 540,668 rows but only 278,423 distinct points. Replace it with the TreeKeeper data.
+- Burbank's full inventory, 37,178 records, was only in the combined file on S3. It's now in `burbank-all.geojson`, but about 12% of its points fall outside the city.
+- About 6,100 of the 31,331 points in the Cerritos file are in Norwalk or other cities. The map leaves them out.
+- Files mix coordinate systems. Eight or more use State Plane feet (EPSG:2229) in GeoJSON.
 
-### Phase 2: Live service integration  
-**Timeline:** Week 3-4
+## How places are grouped
 
-- Expand service discovery to find new endpoints
-- Build collectors for Beverly Hills, Pasadena, Santa Monica, Long Beach
-- Implement unified schema across all sources
-- Add change detection to avoid unnecessary updates
+| Group | Places | Method | Target age |
+| --- | --- | --- | --- |
+| 1. Core | City of Los Angeles, unincorporated LA County | Automated weekly | Under 2 weeks |
+| 2. Live | Santa Monica, Beverly Hills, Marina del Rey, Pasadena | Automated monthly | Under 2 months since the last check |
+| 3. Large cities | Long Beach, Santa Clarita, Glendale, Lancaster, Palmdale, Pomona, Torrance, El Monte, Downey, Inglewood, West Covina, Norwalk, Burbank | Records request every year | Under 18 months |
+| 4. Everyone else | The other 71 cities | Records request every three years | Under 4 years |
 
-**Deliverables:**
-- Multi-city automated collection
-- Standardized data schema
-- Smart change detection
-- Consolidated data catalog
+Pasadena also gets the yearly request while its public layer is out of date. A city moves to group 2 when it has a public layer that covers its full inventory.
 
-### Phase 3: CPRA tracking system
-**Timeline:** Week 5-6
+Weekly is enough for the City of LA. The layer has no edit date, so each check needs a full download, which takes about three minutes. The City of LA also gets the yearly request until its public layer starts changing.
 
-- Build request tracking database
-- Create automated follow-up system
-- Develop status dashboard
-- Implement data aging alerts
+## Records to keep
 
-**Deliverables:**
-- CPRA request database
-- Automated follow-up emails
-- Municipal data age tracking
-- Status dashboard
+Two CSV files in git track places and requests. They can be edited by hand, reviewed in a diff and read by GitHub Actions.
 
-## Data flow
+`registry/places.csv` has one row for each of the 88 cities, plus unincorporated LA County and Marina del Rey:
 
-1. **Collection**: Automated scripts check for updates
-2. **Validation**: Quality checks and schema validation
-3. **Processing**: Format conversion and enhancement
-4. **Storage**: Git for small files, S3 for large datasets
-5. **Distribution**: API endpoints, direct downloads, jacarandamap.com
+- `slug`, `name`, `population`, `group`
+- `method` (`wfs`, `esri`, `request`) and `source_url`
+- `request_via` and `request_contact`: where to send a records request
+- `source_date`: when the inventory was current, according to the source. Blank if unknown
+- `collected_date`: when we got it
+- `checked_date`: when we last looked
+- `site_count`, `tree_count`, `next_due`, `notes`
 
-## Monitoring & alerting
+`source_date` and `collected_date` stay separate. A file downloaded today can hold a 2023 inventory, as Pasadena's does.
 
-- Daily freshness checks
-- Automated failure notifications
-- Change detection summaries
-- Quality metric tracking
-- CPRA request aging alerts
+`tracking/requests.csv` has one row per request:
 
-## Success metrics
+- `slug`, `round`, `sent_date`, `sent_via` (`email`, `portal`), `contact`, `reference_number`
+- `status`: `draft`, `sent`, `acknowledged`, `extended`, `received`, `no_records`, `denied`, `closed`
+- `next_action_date`, `received_date`, `file_format`, `notes`
 
-- LA City data lag reduced from weeks to days
-- 80% of live services automated
-- CPRA follow-up rate improved
-- Zero-downtime jacarandamap.com updates
-- Documented data lineage for all sources
+Both files were built from the [original spreadsheet](https://docs.google.com/spreadsheets/d/1TP360PFXrhldG5Gnpfq_YrDoNDK-P6J7HUC5FT8DPJU/edit). They replace it. Populations are 2025 Census estimates. Earlier requests are logged under the round `before-2024` because the spreadsheet didn't record the year.
 
-## Technical requirements
+## Common format
 
-**Dependencies:**
-- Python 3.9+ with geopandas, requests, schedule
-- GitHub Actions for automation
-- SQLite for CPRA tracking
-- S3 for large file storage
-- Optional: Flask/FastAPI for API layer
+Every source is converted to one GeoParquet file per place in EPSG:4326:
 
-**Infrastructure:**
-- GitHub repository with Actions enabled
-- S3 bucket with public read access
-- Domain for API endpoints (optional)
+| Field | Required | Notes |
+| --- | --- | --- |
+| `place` | Yes | Registry slug |
+| `source_id` | Yes | The source's ID, or a hash of location and species if it has none |
+| `site_status` | Yes | `tree`, `vacant`, `stump`, `inactive` or `unknown` |
+| `species_raw` | Yes | As received |
+| `common_name`, `botanical_name` | No | Cleaned with a shared lookup table |
+| `dbh_in`, `height_ft` | No | Numbers only. Ranges go in `dbh_raw` and `height_raw` |
+| `address` | No | |
+| `source_date`, `collected_date` | Yes | Copied from the registry. `source_date` can be blank |
 
-## Migration plan
+Keep the file as received and never edit it. Published totals count trees only and report vacant sites and stumps separately.
 
-1. Create new directory structure
-2. Move existing scripts to appropriate locations
-3. Migrate static data to new organization
-4. Update documentation and README
-5. Test automated collection pipeline
-6. Deploy scheduling and monitoring
+At least 26 city files share a similar field layout, so one mapping with small variations should cover most of them.
 
-## Next steps
+## Checks before publishing
 
-1. **Immediate**: Restructure repository layout
-2. **Week 1**: Enhance LA City collection pipeline
-3. **Week 2**: Add automation and monitoring
-4. **Week 3**: Expand to other live services
-5. **Week 4**: Build CPRA tracking system
-6. **Week 5**: Create API layer and dashboard
-7. **Week 6**: Full testing and documentation
+`core.update` runs these and `core/config/settings.yaml` has the limits. Use `--accept` to approve a held file after looking at it.
+
+A new file replaces the published one only if it passes these checks. Otherwise the old file stays up. Once the runs are scheduled, a held file will also open a GitHub issue.
+
+- The download has the same number of records as the server reports.
+- At least 99% of points are inside the place's boundary, with a small buffer.
+- The tree count is within 10% of the last version. Larger changes need a manual look.
+- Source IDs are unique. Repeated points are counted and reported but don't hold a file.
+- Species is filled in at about the same rate as before.
+
+## Automated updates
+
+One GitHub Actions workflow runs weekly:
+
+1. Read the registry and find the sources that are due.
+2. Download each one. For Esri layers with an edit date, skip the download if nothing changed.
+3. Convert, check and compare with the last version by `source_id`: sites added, removed and changed.
+4. Save a dated copy to S3, then update the `latest` file.
+5. Rebuild the countywide file, the jacaranda file, the map data in `docs/data/` and the Mapbox tileset.
+6. Update the registry and the README table.
+
+Notes:
+
+- `core.jacarandas` builds the jacaranda file for step 5. `tools/upload_tileset.py` uploads the Mapbox tileset. It builds the tiles first because Mapbox rejects the GeoJSON. The S3 upload is still done by hand.
+- The workflow needs AWS and Mapbox credentials. The script now uses a local AWS profile.
+- GitHub turns off scheduled workflows in public repos after 60 days without activity. The registry commits prevent that.
+- Dated copies make it possible to report which trees the city added or removed. TreeKeeper doesn't offer that history.
+
+## Records requests
+
+### Process
+
+1. `python -m tracking.draft --round 2027 --group 3` writes a letter for each city to `tracking/letters/2027/` and adds `draft` rows to `requests.csv`. Use `--slug` for single cities. Cities already logged for the round are skipped.
+2. Send them by hand, then set `status` to `sent` and fill in `sent_date`. Many cities require a web portal, and a person needs to read the replies anyway.
+3. A weekly job opens or updates one GitHub issue listing overdue replies, requests that need follow-up and places past their target age.
+4. Save the received file, fill in `source_date` and run the same conversion and checks used for live sources.
+
+Under the California Public Records Act, an agency has 10 days to say whether it has records it will release and can extend that by up to 14 days in some cases. Set `next_action_date` to 10 days after sending, then 14 days after an extension notice. Follow up twice before calling the city clerk.
+
+### Schedule
+
+- Group 3: every January.
+- Group 4: every third year, starting in 2027. Send about 20 letters a week, largest cities first, so replies don't all arrive at once.
+- Ask cities that said they have no records again in the next round. Contractors and software change.
+
+### The letter
+
+The template is `tracking/templates/request.txt`. The City of LA has its own, `los-angeles.txt`, which asks for the fields the public map lacks. The general letter asks for the original electronic format, any inventory a contractor holds, coordinates, species, size, condition, planting date, vacant sites, the date of the last update and an explanation of the fields.
+
+It also asks for the city's public map or data link, if there is one. The answers may move some cities to group 2.
+
+## Finding new live sources
+
+Twice a year, search ArcGIS Online and city open data sites for groups 3 and 4. Only accept layers owned by the city, county or their contractor. A trial search returned student copies of a Pomona inventory and several unofficial Inglewood layers.
+
+`service_discovery.py` guesses at server names and misses layers hosted on ArcGIS Online, where Pasadena and LA County keep theirs. Replace the guessing with an ArcGIS Online search.
+
+## Order of work
+
+Send the large-city requests early, since the replies take the longest.
+
+1. Done: build `places.csv` and `requests.csv`, fix the four misplaced files, remove `municipalities/all/` and Simi Valley and correct the README counts.
+2. Send the 15 letters in `tracking/letters/2027/`, for the City of LA, group 3 and Pasadena. Find request contacts for group 4.
+3. Done: fix the collectors and run the City of LA and LA County through the common format and checks with `core.update`. Still to do: upload them with `core.publish`.
+4. Done: rebuild and publish the map with the current City of LA and LA County data and the corrected city files. It has 61,339 jacarandas, up from 56,920. Still to do: schedule the weekly workflow for group 1.
+5. Add group 2 and convert the existing city files.
+6. Send the countywide group 4 round.
+
+The plan is working when:
+
+- City of LA and LA County data is never more than two weeks old
+- Every place collected from now on has a `collected_date`, and a `source_date` or a note saying it's unknown
+- All 88 cities have been asked at least once by the end of 2027
+- The jacaranda map updates without opening a notebook
+
+## Not doing
+
+- An API server. Static files on S3 cover the current uses.
+- A separate dashboard. The README table and the weekly issue show the same information.
+- Automatic sending of request emails.
+- More directory restructuring. Remove the empty `automation/` package and use `docs/` for the map, not `web/`.
+- Updates to the 2012 NGA data, which is a one-time dataset.
+
+## Open question
+
+- Should street trees and park trees be separate? Santa Clarita has a separate parks file, but other cities may mix them.

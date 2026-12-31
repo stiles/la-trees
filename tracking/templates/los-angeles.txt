@@ -1,0 +1,29 @@
+Subject: Public records request: street tree inventory
+
+To the Bureau of Street Services, Urban Forestry Division:
+
+Under the California Public Records Act (Government Code section 7920.000 et seq.), I'm requesting the most recent complete electronic inventory of street trees kept by the Urban Forestry Division, including the records in its TreeKeeper system.
+
+I already have the data behind the city's public TreeKeeper map. It has about 925,000 sites but only a site ID and species for each one. The copies I downloaded on May 3 and Dec. 31, 2026, were identical, so the public version might not be current.
+
+Please provide an export from the internal system in an electronic format such as CSV, Excel, a shapefile or a geodatabase, rather than a PDF. I'm looking for these fields if the city tracks them:
+
+- Site ID
+- Location as latitude and longitude or other map coordinates, and street address
+- Species, including common and botanical names
+- Trunk diameter, height and condition
+- Planting date
+- Date of the last inspection or update
+- Removal date and reason, for trees that have been removed
+- Site status, including vacant planting sites and stumps
+
+Please also include any document that explains the fields or codes, and any record that shows how often the public TreeKeeper map is updated and when that last happened.
+
+If some fields would delay the response, please send the site ID, location, species, diameter and last update first.
+
+I'm seeking these data as a journalist working in the public interest and not for a commercial purpose. I can receive the records by email or through this portal. If any part of this request is unclear, or if the full inventory would take a long time to provide, please contact me so we can work it out.
+
+Thank you,
+
+Matt Stiles
+mattstiles@gmail.com

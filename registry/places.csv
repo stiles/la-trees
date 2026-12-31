@@ -1,0 +1,91 @@
+slug,name,population,group,method,source_url,request_via,request_contact,source_date,collected_date,checked_date,site_count,tree_count,next_due,notes
+los-angeles,Los Angeles,3869089,1,wfs,https://geola.daveytreekeeper.com/geoserver/Treekeeper/ows,portal,https://lacity.nextrequest.com/requests/new,,2026-12-31,2026-12-31,925735,663150,2027-01-07,"No record changed between 2026-05-03 and 2026-12-31, so the public layer might not be updated. 10,627 sites are labeled MyLA311 Added, with no species, and aren't counted as trees. The file in data/municipalities is an older version. For requests, choose Public Works: Bureau of Street Services"
+unincorporated-la-county,Unincorporated LA County,943756,1,esri,https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Public_Works_Road_Maintenance_Division_Tree_Inventory_(Public_View)/FeatureServer/0,,,2026-12-31,2026-12-31,2026-12-31,196634,166834,2027-01-07,"The file in data/municipalities is an older version with 96,053 records"
+pasadena,Pasadena,135804,2,esri,https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Street_ROW_Trees/FeatureServer/0,portal,https://egov1.cityofpasadena.net/Apps/PRAS2/Form/Request.aspx,2023-03-14,2026-05-03,2026-12-31,57070,56021,2027-01-04,Live layer last edited 2023-03-14. Request a newer inventory
+santa-monica,Santa Monica,90082,2,esri,https://gis.santamonica.gov/server/rest/services/Trees/FeatureServer/0,,,,,2026-12-31,35235,33068,2027-01-04,"Live layer has 34,992 records. Collected before 2024-03-23, exact date unknown"
+beverly-hills,Beverly Hills,30764,2,esri,https://gis.beverlyhills.org/arcgis/rest/services/OD/OpenData_BeverlyHillsGeoHub/FeatureServer/1,,,,,2026-12-31,26955,25289,2027-01-04,"Live layer has 27,468 records. Collected before 2024-03-23, exact date unknown"
+marina-del-rey,Marina del Rey,,2,esri,https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Marina_del_Rey_Trees_Managed_by_LA_County_Beaches_and_Harbors_/FeatureServer/0,,,,,2026-12-31,,,2027-01-04,"Live layer has 1,730 records. Not collected yet"
+long-beach,Long Beach,450469,3,request,,portal,https://www.longbeach.gov/PRA,,,,140822,93974,2027-01-31,"The data portal has only 1,728 grant-funded trees. Collected before 2024-03-23, exact date unknown"
+santa-clarita,Santa Clarita,228430,3,request,,portal,https://santaclarita.gov/city-clerk/,,,,112453,99508,2027-01-31,"Collected before 2024-03-23, exact date unknown"
+glendale,Glendale,187160,3,request,,portal,https://www.glendaleca.gov/government/departments/city-clerk/services/public-records-request,,,,56816,49160,2027-01-31,"Collected before 2024-03-23, exact date unknown"
+lancaster,Lancaster,170084,3,request,,portal,https://cityoflancasterca.justfoia.com/publicportal,,,,46763,46763,2027-01-31,"Collected before 2024-03-23, exact date unknown"
+palmdale,Palmdale,161845,3,request,,portal,https://palmdaleca.justfoia.com/publicportal,,,,19816,19816,2027-01-31,"Collected before 2024-03-23, exact date unknown"
+pomona,Pomona,147807,3,request,,portal,https://pomona.govqa.us/WEBAPP/_rs/RequestSelect.aspx,2018-12-19,,,50513,37716,2027-01-31,"source_date is the latest DATEMODIFI value in the file. Collected before 2024-03-23, exact date unknown"
+torrance,Torrance,138391,3,request,,portal,https://www.torranceca.gov/our-city/public-records,,,,,,2027-01-31,
+downey,Downey,108468,3,request,,portal,https://downeyca.justfoia.com/publicportal,,,,18544,18544,2027-01-31,"Collected before 2024-03-23, exact date unknown"
+west-covina,West Covina,105301,3,request,,portal,https://westcovina.gov/183/Public-Records-Act-Requests,,,,,,2027-01-31,
+el-monte,El Monte,105075,3,request,,email,cityclerk@elmonteca.gov,2018-09-05,,,11617,6945,2027-01-31,"source_date is the latest DATEMODIFI value in the file. Collected before 2024-03-23, exact date unknown"
+burbank,Burbank,102988,3,request,,email,cityclerks@burbankca.gov,2019-03-25,,,37178,27508,2027-01-31,"burbank-all.geojson has every site but only species and location, and about 12% of its points fall outside the city. burbank.geojson has more fields for 7,009 of the sites. source_date is the latest INSPECT_DT value in burbank.geojson. Collected before 2024-03-23, exact date unknown"
+inglewood,Inglewood,101662,3,request,,email,athompson@cityofinglewood.org,,,,21858,21801,2027-01-31,"Collected before 2024-03-23, exact date unknown. Species are four-letter codes, such as JAMI for Jacaranda mimosifolia"
+norwalk,Norwalk,97104,3,request,,portal,https://norwalkca.justfoia.com/publicportal,2019-03-26,,,21419,16116,2027-01-31,"source_date is the latest DATEMODIFIE value in the file. Collected before 2024-03-23, exact date unknown"
+carson,Carson,90808,4,request,,,,2019-02-20,,,22585,17591,2027-12-31,"source_date is the latest DATEMODIFI value in the file. Collected before 2024-03-23, exact date unknown"
+compton,Compton,90500,4,request,,,,,,,,,2027-12-31,
+south-gate,South Gate,90071,4,request,,,,,,,20928,17406,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+whittier,Whittier,85815,4,request,,,,,,,27898,24217,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+hawthorne,Hawthorne,82741,4,request,,,,,,,,,2027-12-31,
+alhambra,Alhambra,79820,4,request,,,,,,,20121,20121,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+lakewood,Lakewood,78010,4,request,,,,,,,,,2027-12-31,
+bellflower,Bellflower,74719,4,request,,,,,,,8473,8473,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+baldwin-park,Baldwin Park,68880,4,request,,,,,,,,,2027-12-31,
+redondo-beach,Redondo Beach,67281,4,request,,,,,,,13609,11594,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+lynwood,Lynwood,63512,4,request,,,,,,,,,2027-12-31,
+montebello,Montebello,60693,4,request,,,,,,,,,2027-12-31,
+pico-rivera,Pico Rivera,58915,4,request,,,,,,,,,2027-12-31,
+gardena,Gardena,58460,4,request,,,,,,,,,2027-12-31,
+monterey-park,Monterey Park,57457,4,request,,,,,,,,,2027-12-31,
+arcadia,Arcadia,54117,4,request,,,,,,,15684,15684,2027-12-31,"Latest trim date in the file is 2012-05-13. Collected before 2024-03-23, exact date unknown"
+diamond-bar,Diamond Bar,51884,4,request,,,,,,,20147,13533,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+huntington-park,Huntington Park,51544,4,request,,,,,,,,,2027-12-31,
+paramount,Paramount,50755,4,request,,,,,,,7857,7784,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+glendora,Glendora,49671,4,request,,,,,,,12656,12596,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+rosemead,Rosemead,49410,4,request,,,,,,,,,2027-12-31,
+covina,Covina,49404,4,request,,,,2019-04-22,,,14697,9526,2027-12-31,"source_date is the latest DATEMODIFI value in the file. Collected before 2024-03-23, exact date unknown"
+azusa,Azusa,47447,4,request,,,,,,,,,2027-12-31,
+cerritos,Cerritos,46367,4,request,,,,,,,31331,31320,2027-12-31,"Collected before 2024-03-23, exact date unknown. 6,129 of 31,331 points fall outside the city, most of them in clumps along a line in Norwalk"
+la-mirada,La Mirada,45952,4,request,,,,,,,17021,13877,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+rancho-palos-verdes,Rancho Palos Verdes,39654,4,request,,,,2017-01-11,,,13584,11214,2027-12-31,"source_date is the latest DATE value in the file. Collected before 2024-03-23, exact date unknown"
+culver-city,Culver City,39452,4,request,,,,,,,16986,15019,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+monrovia,Monrovia,38264,4,request,,,,,,,,,2027-12-31,
+san-gabriel,San Gabriel,38186,4,request,,,,,,,9948,7239,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+bell-gardens,Bell Gardens,37367,4,request,,,,2016-05-02,,,7127,4575,2027-12-31,"source_date is the latest DATE value in the file. Collected before 2024-03-23, exact date unknown"
+la-puente,La Puente,36423,4,request,,,,,,,,,2027-12-31,
+claremont,Claremont,35838,4,request,,,,,,,,,2027-12-31,
+temple-city,Temple City,35125,4,request,,,,,,,9084,5876,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+west-hollywood,West Hollywood,34231,4,request,,,,,,,9066,8550,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+manhattan-beach,Manhattan Beach,33122,4,request,,,,,,,,,2027-12-31,
+san-dimas,San Dimas,32978,4,request,,,,,,,10538,9261,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+bell,Bell,31625,4,request,,,,,,,,,2027-12-31,
+la-verne,La Verne,30178,4,request,,,,,,,11109,9221,2027-12-31,"The old tracker listed this as requested, but the repo has the file. Collected before 2024-03-23, exact date unknown"
+lawndale,Lawndale,29892,4,request,,,,,,,7937,7924,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+walnut,Walnut,27316,4,request,,,,,,,2976,2906,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+south-pasadena,South Pasadena,25503,4,request,,,,,,,11349,10250,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+maywood,Maywood,23600,4,request,,,,,,,,,2027-12-31,
+san-fernando,San Fernando,23449,4,request,,,,,,,9586,6218,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+duarte,Duarte,22866,4,request,,,,,,,7968,6779,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+calabasas,Calabasas,22027,4,request,,,,,,,,,2027-12-31,
+cudahy,Cudahy,21445,4,request,,,,,,,,,2027-12-31,
+lomita,Lomita,19724,4,request,,,,,,,3572,2735,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+la-canada-flintridge,La Cañada Flintridge,19480,4,request,,,,,,,,,2027-12-31,
+agoura-hills,Agoura Hills,19243,4,request,,,,,,,5118,4306,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+south-el-monte,South El Monte,18963,4,request,,,,,,,,,2027-12-31,
+santa-fe-springs,Santa Fe Springs,18793,4,request,,,,,,,8771,7004,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+hermosa-beach,Hermosa Beach,18513,4,request,,,,,,,,,2027-12-31,
+el-segundo,El Segundo,16379,4,request,,,,,,,6495,5835,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+artesia,Artesia,15789,4,request,,,,2018-01-16,,,2950,1816,2027-12-31,"source_date is the latest DATEMODIFI value in the file. Collected before 2024-03-23, exact date unknown"
+hawaiian-gardens,Hawaiian Gardens,13373,4,request,,,,,,,,,2027-12-31,
+palos-verdes-estates,Palos Verdes Estates,12559,4,request,,,,,,,,,2027-12-31,
+san-marino,San Marino,11964,4,request,,,,,,,9508,8270,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+commerce,Commerce,11688,4,request,,,,,,,,,2027-12-31,Received as a PDF. Not converted
+signal-hill,Signal Hill,11153,4,request,,,,,,,,,2027-12-31,
+sierra-madre,Sierra Madre,10620,4,request,,,,,,,,,2027-12-31,
+malibu,Malibu,9574,4,request,,,,,,,7448,7311,2027-12-31,"Collected before 2024-03-23, exact date unknown"
+rolling-hills-estates,Rolling Hills Estates,7948,4,request,,,,,,,,,2027-12-31,
+westlake-village,Westlake Village,7505,4,request,,,,,,,,,2027-12-31,
+la-habra-heights,La Habra Heights,5327,4,request,,,,,,,,,2027-12-31,
+avalon,Avalon,3237,4,request,,,,,,,,,2027-12-31,
+hidden-hills,Hidden Hills,1675,4,request,,,,,,,,,2027-12-31,
+rolling-hills,Rolling Hills,1641,4,request,,,,,,,,,2027-12-31,
+irwindale,Irwindale,1439,4,request,,,,,,,,,2027-12-31,
+bradbury,Bradbury,888,4,request,,,,,,,,,2027-12-31,
+vernon,Vernon,207,4,request,,,,,,,,,2027-12-31,
+industry,Industry,199,4,request,,,,,,,,,2027-12-31,
